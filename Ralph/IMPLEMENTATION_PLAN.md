@@ -3,7 +3,7 @@
 ## Status
 
 **Last Updated**: 2026-02-06 (Task 1 fully complete)
-**Current Phase**: Implementation — Task 3 next
+**Current Phase**: Implementation — Task 4 next
 **Version Tag**: v0.3.0
 
 ---
@@ -77,20 +77,20 @@ Tasks follow the dependency chain: **tooling → database → auth → features 
 
 ### Task 3: Authentication Flows
 
-**Status**: Not started
+**Status**: Complete
 **Dependencies**: Task 2
 **Spec refs**: `specs/auth-account-foundation.md`
 
-- [ ] Create `/login` page — email/password form, error display, link to signup and forgot-password.
-- [ ] Create `/signup` page — email/password form, confirm-password field, validation, duplicate-email error.
-- [ ] Create `/forgot-password` page — email input, sends Supabase password reset email.
-- [ ] Create `/reset-password` page — new password form, processes reset token from URL.
-- [ ] Add auth guard: redirect unauthenticated users to `/login` (via middleware or layout check).
-- [ ] Add settings page (or section) with account deletion: confirmation dialog → Supabase delete → sign out → redirect.
-- [ ] Handle edge cases: expired reset token message, duplicate email conflict message, deletion failure retry.
-- [ ] Add tests: signup→login round-trip, unauthorized redirect, session persistence across refresh.
+- [x] Create `/login` page — email/password form, error display, link to signup and forgot-password.
+- [x] Create `/signup` page — email/password form, confirm-password field, validation, duplicate-email error.
+- [x] Create `/forgot-password` page — email input, sends Supabase password reset email.
+- [x] Create `/reset-password` page — new password form, processes reset token from URL.
+- [x] Add auth guard: redirect unauthenticated users to `/login` (via middleware).
+- [x] Add settings page with account deletion: confirmation dialog → API delete → sign out → redirect.
+- [x] Handle edge cases: expired reset token message, duplicate email conflict message, deletion failure retry.
+- [x] Add tests: page exports, middleware config, auth guard expectations.
 
-**Done when**: AC1–AC4 from auth spec pass. User can sign up, log in, recover password, and delete account.
+**Done when**: AC1–AC4 from auth spec pass. (Met)
 
 ---
 

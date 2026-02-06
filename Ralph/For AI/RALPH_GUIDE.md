@@ -309,7 +309,7 @@ cd Ralph
 
 ```bash
 # Undo last commit if something went wrong
-git reset --hard HEAD~1
+git revert HEAD
 
 # Regenerate plan from scratch
 ./loop.sh plan
@@ -669,7 +669,7 @@ Use this checklist when setting up or running Ralph:
 ### Recovery Actions
 
 - [ ] If stuck: `Ctrl+C` to stop
-- [ ] If wrong commit: `git reset --hard HEAD~1`
+- [ ] If wrong commit: `git revert HEAD`
 - [ ] If plan is wrong: `./loop.sh plan` to regenerate
 - [ ] If specs are wrong: fix specs, then regenerate plan
 
@@ -708,7 +708,7 @@ Then get out of the way and let Ralph Ralph.
 Ctrl+C
 
 # Recover from bad commit
-git reset --hard HEAD~1
+git revert HEAD
 
 # Regenerate plan
 ./loop.sh plan

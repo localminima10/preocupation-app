@@ -27,6 +27,7 @@ Verify all required files exist:
 | `Ralph/PROMPT_build.md` | ✅ Yes | [ ] EXISTS |
 | `Ralph/AGENTS.md` | ✅ Yes | [ ] EXISTS |
 | `Ralph/IMPLEMENTATION_PLAN.md` | ✅ Yes | [ ] EXISTS |
+| `Ralph/loop.config` | ⚠️ Recommended | [ ] EXISTS |
 | `Ralph/specs/` directory | ✅ Yes | [ ] EXISTS |
 | `Ralph/specs/*.md` (at least 1 spec) | ✅ Yes | [ ] EXISTS |
 

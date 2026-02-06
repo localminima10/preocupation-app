@@ -30,13 +30,18 @@ Before starting, ensure you have:
 your-project/
 ├── Ralph/                    # Copy the template folder here
 │   ├── loop.sh
+│   ├── loop.config
 │   ├── PROMPT_plan.md
 │   ├── PROMPT_build.md
 │   ├── AGENTS.md
 │   ├── IMPLEMENTATION_PLAN.md
-│   ├── RALPH_GUIDE.md
-│   ├── PRD_INTERVIEW_GUIDE.md    # Use this if you need a PRD
-│   ├── PRD_TEMPLATE.md           # Template for PRD output
+│   ├── For AI/
+│   │   ├── RALPH_GUIDE.md
+│   │   └── SETUP_VERIFICATION_CHECKLIST.md
+│   ├── For Human/
+│   │   ├── PRD_INTERVIEW_GUIDE.md
+│   │   ├── PRD_TEMPLATE.md
+│   │   └── SETUP_PROMPTS_FOR_HUMAN.md
 │   ├── README.md
 │   └── specs/
 │       └── _SPEC_TEMPLATE.md
@@ -360,7 +365,7 @@ Verify git is set up correctly for Ralph:
 
 1. Is git initialized? If not, initialize it.
 2. Is there a .gitignore? Ensure node_modules, .env, etc. are ignored.
-3. Is there a remote configured? Ralph needs to push.
+3. Is there a remote configured? (Required only if AUTO_PUSH=true in loop config.)
 4. Is the working directory clean? Commit or stash any changes.
 5. What branch are we on? Should we create a feature branch for Ralph?
 
@@ -422,7 +427,7 @@ Report any issues found. If everything passes, we're ready to run Ralph.
 ```
 Everything is set up. Now run Ralph in planning mode to generate the implementation plan:
 
-cd Ralph && ./loop.sh plan
+cd Ralph && ./loop.sh plan 1
 
 This will:
 1. Read all specs
@@ -567,7 +572,7 @@ grep -r "{{" Ralph/*.md Ralph/specs/*.md | grep -v "_SPEC_TEMPLATE.md"
 
 ```bash
 # Planning mode
-cd Ralph && ./loop.sh plan
+cd Ralph && ./loop.sh plan 1
 
 # Building mode (unlimited)
 cd Ralph && ./loop.sh
@@ -589,7 +594,7 @@ git log --oneline -10
 git revert HEAD
 
 # Regenerate plan
-cd Ralph && ./loop.sh plan
+cd Ralph && ./loop.sh plan 1
 
 # Optional: create a recovery branch
 git switch -c recovery/ralph-loop
