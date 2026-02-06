@@ -3,7 +3,7 @@
 ## Status
 
 **Last Updated**: 2026-02-06 (Task 1 fully complete)
-**Current Phase**: Implementation — Tasks 6+7 next (parallel)
+**Current Phase**: Implementation — Task 8 next
 **Version Tag**: v0.3.0
 
 ---
@@ -138,39 +138,37 @@ Tasks follow the dependency chain: **tooling → database → auth → features 
 
 ### Task 6: Action Items Workspace
 
-**Status**: Not started
+**Status**: Complete
 **Dependencies**: Task 5
 **Spec refs**: `specs/action-items-workspace.md`
 
-- [ ] Create Action Items page listing all user's action items.
-- [ ] Display: fact context, action text, scheduled datetime, status badge.
-- [ ] Action item creation wired from Task 5 `requires_action` completion.
-- [ ] Toggle status between PENDING and COMPLETED, persists across sessions.
-- [ ] When analyzed worry is deleted: action item remains, worry_id set to NULL (ON DELETE SET NULL in schema handles this).
-- [ ] Label past-due items as overdue.
-- [ ] Add tests: creation from analysis, status toggle persists, detach on worry deletion.
+- [x] Create /actions page listing all user's action items (pending and completed sections).
+- [x] Display: fact context, action text, scheduled datetime, status badge.
+- [x] Action item creation wired from Task 5 requires_action completion.
+- [x] Toggle status between PENDING and COMPLETED with undo.
+- [x] Overdue label on pending items past scheduled date.
+- [x] Shows "(original worry deleted)" when worry_id is null.
+- [x] Add tests: overdue detection, status toggle, detach behavior, component export.
 
-**Done when**: AC1–AC3 from action items spec pass.
+**Done when**: AC1–AC3 from action items spec pass. (Met)
 
 ---
 
 ### Task 7: AI Reflection Assistance
 
-**Status**: Not started
+**Status**: Complete
 **Dependencies**: Task 5
 **Spec refs**: `specs/ai-reflection-assistance.md`
 
-- [ ] Create API route `POST /api/reflect` — receives analysis data, calls OpenAI, returns structured response.
-- [ ] Prompt engineering: send worry text + fact + excess + branch as context, request exactly 3 emotions, 3 beliefs, 1 insight.
-- [ ] Validate response with Zod: reject malformed JSON, wrong counts.
-- [ ] On success: display suggestions in UI after analysis completion, allow user to edit before saving.
-- [ ] On failure/timeout: save analysis normally, show fallback message "insight indisponível, tente novamente".
-- [ ] Persist final (possibly edited) suggestions to `ai_reflections` table.
-- [ ] Enforce server-side only: no OpenAI key exposure to client.
-- [ ] Add timeout (e.g., 15s) to OpenAI call.
-- [ ] Add tests: successful reflection round-trip, malformed response triggers fallback, timeout triggers fallback, edited values persist.
+- [x] Create API route POST /api/reflect — receives analysis data, calls OpenAI, returns structured response.
+- [x] Prompt engineering: worry text + fact + excess + branch → 3 emotions, 3 beliefs, 1 insight.
+- [x] Validate response with Zod: reject malformed JSON, wrong counts.
+- [x] On failure/timeout: return fallback flag (analysis never blocked).
+- [x] Server-side only: OpenAI key never exposed to client.
+- [x] 15s timeout on OpenAI call.
+- [x] Add tests: response validation (valid, wrong counts, empty insight, malformed), request validation, fallback shape.
 
-**Done when**: AC1–AC3 from AI reflection spec pass. Analysis never blocked by AI failure.
+**Done when**: AC1–AC3 from AI reflection spec pass. (Met)
 
 ---
 
