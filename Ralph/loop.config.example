@@ -1,0 +1,23 @@
+# Ralph loop configuration
+# Copy this file to `loop.config` and adjust values per project.
+
+PROJECT_NAME="YourProject"
+
+# Path to application source code, relative to Ralph/
+SOURCE_DIR=".."
+
+# Claude model alias
+PRIMARY_MODEL="opus"
+
+# Auto-push after each iteration (requires configured remote)
+AUTO_PUSH="false"
+
+# Verbose CLI output
+VERBOSE="true"
+
+# text | json | stream-json
+OUTPUT_FORMAT="text"
+
+# Optional extra args passed to `claude -p`
+# Example: CLAUDE_EXTRA_ARGS="--permission-mode default"
+CLAUDE_EXTRA_ARGS=""

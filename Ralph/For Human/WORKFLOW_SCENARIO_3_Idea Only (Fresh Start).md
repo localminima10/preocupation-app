@@ -345,13 +345,13 @@ cd Ralph && ./loop.sh      # unlimited (use carefully)
 Ctrl+C
 
 # Reset if things go wrong
-git reset --hard HEAD~1    # undo last commit
+git revert HEAD            # safely revert last commit
 cd Ralph && ./loop.sh plan # regenerate plan
 
-# Nuclear reset (back to bootstrap)
-git log --oneline          # find the bootstrap commit hash
-git reset --hard [hash]    # reset to bootstrap
-cd Ralph && ./loop.sh plan # start fresh
+# Recovery branch before major rollback
+git switch -c recovery/ralph-loop
+git log --oneline          # identify commits to revert
+cd Ralph && ./loop.sh plan # start fresh planning
 ```
 
 ---

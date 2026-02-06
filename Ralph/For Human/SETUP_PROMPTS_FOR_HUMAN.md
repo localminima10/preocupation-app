@@ -274,46 +274,48 @@ Keep AGENTS.md under 60 lines. Only operational information - no progress tracki
 Now configure the Ralph prompts for my project:
 
 1. In PROMPT_plan.md:
-   - Set {{PROJECT_GOAL}} to: "[YOUR ONE-SENTENCE GOAL]"
-   - Set {{SOURCE_DIR}} to: "[YOUR SOURCE PATH]"
-   - Set {{SPECS_DIR}} to: "specs"
-   - Set {{SHARED_LIB_DIR}} to: "[YOUR SHARED LIB PATH]"
-   - Set {{MAX_PARALLEL_AGENTS}} to: 250 (or adjust based on project size)
+   - Set a project-specific ULTIMATE GOAL from my PRD
+   - Set source/spec/shared-lib paths to my real folders (relative to Ralph/)
+   - Keep explicit planning guardrails: "plan only", "don't assume not implemented"
 
 2. In PROMPT_build.md:
-   - Set the same paths as above
-   - Ensure backpressure commands match AGENTS.md
+   - Use the same resolved paths as PROMPT_plan.md
+   - Ensure backpressure commands and validation references match AGENTS.md
+   - Keep implementation incremental and test-first
 
-Verify all {{PLACEHOLDER}} values are replaced with actual values.
+Verify there is no unresolved placeholder text in active prompt files.
 ```
 
 ### What to Check
-- No `{{PLACEHOLDER}}` text remains in either file
+- No unresolved placeholder text remains in either file
 - Paths are correct relative to the Ralph folder
 - Project goal is clear and specific
 
 ---
 
-## Step 7: Configure loop.sh
+## Step 7: Configure loop settings
 
-**What happens**: The AI configures the loop script for your project.
+**What happens**: The AI configures `loop.config` for your project (preferred), then ensures `loop.sh` is executable.
 
 ### Prompt
 
 ```
-Configure Ralph/loop.sh for my project:
+Configure Ralph/loop.config for my project:
 
 - PROJECT_NAME="[YOUR PROJECT NAME]"
 - SOURCE_DIR="[PATH TO SOURCE FROM RALPH FOLDER]"
 - PRIMARY_MODEL="opus" (or "sonnet" for faster, cheaper runs)
 - AUTO_PUSH="true" (or "false" if you don't want auto-push)
 - VERBOSE="true"
+- OUTPUT_FORMAT="text"
+- CLAUDE_EXTRA_ARGS="" (optional)
 
-Also ensure the script is executable (chmod +x).
+Also ensure the loop script is executable:
+- chmod +x Ralph/loop.sh
 ```
 
 ### What to Check
-- Values are set correctly
+- `loop.config` values are set correctly
 - Script is executable (`ls -la Ralph/loop.sh` should show `-rwx...`)
 
 ---
@@ -389,8 +391,9 @@ Do a final verification before we run Ralph. Check:
    - [ ] Ralph/specs/*.md (at least one spec)
 
 2. All placeholders replaced:
-   - Search for "{{" in all Ralph/*.md files
-   - There should be ZERO matches
+   - Search for "{{" in Ralph/*.md and Ralph/specs/*.md
+   - Ignore `_SPEC_TEMPLATE.md` in placeholder checks
+   - There should be ZERO matches in active files
 
 3. Commands work:
    - Test command runs
@@ -398,7 +401,7 @@ Do a final verification before we run Ralph. Check:
 
 4. Git is ready:
    - Working directory is clean
-   - Remote is configured
+   - Remote is configured (required only if AUTO_PUSH=true)
 
 Report any issues found. If everything passes, we're ready to run Ralph.
 ```
@@ -536,8 +539,9 @@ Identify the issue and fix it.
 Things have gone wrong and I want to reset:
 
 1. Stop the loop (Ctrl+C)
-2. Undo the last N commits: git reset --hard HEAD~N
-3. Regenerate the plan: ./loop.sh plan
+2. Create a recovery branch and inspect recent commits
+3. Revert problematic commits safely with `git revert`
+4. Regenerate the plan: ./loop.sh plan
 
 Help me reset to a good state.
 ```
@@ -556,7 +560,7 @@ cp -r Ralph/ your-project/Ralph/
 chmod +x Ralph/loop.sh
 
 # Verify no placeholders remain
-grep -r "{{" Ralph/*.md
+grep -r "{{" Ralph/*.md Ralph/specs/*.md | grep -v "_SPEC_TEMPLATE.md"
 ```
 
 ### Running Commands
@@ -578,14 +582,17 @@ Ctrl+C
 ### Recovery Commands
 
 ```bash
-# Undo last commit
-git reset --hard HEAD~1
+# Inspect recent commits
+git log --oneline -10
+
+# Revert last commit safely
+git revert HEAD
 
 # Regenerate plan
 cd Ralph && ./loop.sh plan
 
-# Check recent commits
-git log --oneline -10
+# Optional: create a recovery branch
+git switch -c recovery/ralph-loop
 ```
 
 ---
@@ -604,7 +611,7 @@ git log --oneline -10
 - [ ] Step 4: Created spec files
 - [ ] Step 5: Configured AGENTS.md
 - [ ] Step 6: Configured prompts
-- [ ] Step 7: Configured loop.sh
+- [ ] Step 7: Configured loop settings
 - [ ] Step 8: Verified test infrastructure
 - [ ] Step 9: Git setup complete
 - [ ] Step 10: Final verification passed

@@ -40,19 +40,19 @@ Search for any remaining `{{PLACEHOLDER}}` values that were not replaced.
 
 ### Check Command
 ```bash
-grep -r "{{" Ralph/*.md Ralph/specs/*.md 2>/dev/null
+grep -r "{{" Ralph/*.md Ralph/specs/*.md 2>/dev/null | grep -v "_SPEC_TEMPLATE.md"
 ```
 
 ### Expected Result
-**ZERO matches** - all placeholders should be replaced with actual values.
+**ZERO matches** in active files. (`_SPEC_TEMPLATE.md` is a template and may use markers.)
 
 ### Files to Check Individually
 
 | File | Placeholders to Verify Replaced |
 |------|--------------------------------|
 | `loop.sh` | `{{PROJECT_NAME}}`, `{{SOURCE_DIR}}`, `{{PRIMARY_MODEL}}`, `{{AUTO_PUSH}}`, `{{VERBOSE}}` |
-| `PROMPT_plan.md` | `{{PROJECT_GOAL}}`, `{{SOURCE_DIR}}`, `{{SPECS_DIR}}`, `{{SHARED_LIB_DIR}}`, `{{MAX_PARALLEL_AGENTS}}` |
-| `PROMPT_build.md` | `{{SOURCE_DIR}}`, `{{SPECS_DIR}}`, `{{SHARED_LIB_DIR}}`, `{{MAX_PARALLEL_AGENTS}}` |
+| `PROMPT_plan.md` | No unresolved placeholders; project goal and real paths configured |
+| `PROMPT_build.md` | No unresolved placeholders; paths aligned with planning prompt |
 | `AGENTS.md` | All `{{COMMAND}}` placeholders, `{{PROJECT_NAME}}`, `{{LANGUAGE}}`, `{{FRAMEWORK}}` |
 | Each spec file | All `{{PLACEHOLDER}}` values |
 
@@ -71,7 +71,7 @@ ls -la Ralph/loop.sh
 **Action if FAIL**: `chmod +x Ralph/loop.sh`
 
 ### 3.2 Configuration Values
-Open `loop.sh` and verify:
+Open `loop.config` (preferred) or `loop.sh` defaults and verify:
 
 | Variable | Check |
 |----------|-------|
@@ -84,7 +84,7 @@ Open `loop.sh` and verify:
 ### 3.3 Path Validation
 Verify `SOURCE_DIR` path actually exists:
 ```bash
-ls -la Ralph/[SOURCE_DIR_VALUE]
+cd Ralph && ls -la [SOURCE_DIR_VALUE]
 ```
 **Expected**: Directory listing (not "No such file or directory")
 
@@ -122,9 +122,9 @@ Verify paths match between files:
 
 | Path Variable | PROMPT_plan.md | PROMPT_build.md | Must Match |
 |---------------|----------------|-----------------|------------|
-| SOURCE_DIR | [ ] Value: ___ | [ ] Value: ___ | [ ] MATCH |
-| SPECS_DIR | [ ] Value: ___ | [ ] Value: ___ | [ ] MATCH |
-| SHARED_LIB_DIR | [ ] Value: ___ | [ ] Value: ___ | [ ] MATCH |
+| SOURCE_DIR (or equivalent source path) | [ ] Value: ___ | [ ] Value: ___ | [ ] MATCH |
+| SPECS_DIR (or equivalent specs path) | [ ] Value: ___ | [ ] Value: ___ | [ ] MATCH |
+| SHARED_LIB_DIR (or equivalent shared-lib path) | [ ] Value: ___ | [ ] Value: ___ | [ ] MATCH |
 
 **Action if FAIL**: Ensure paths are consistent across both files.
 
@@ -234,9 +234,11 @@ git status
 ```bash
 git remote -v
 ```
-**Expected**: Shows at least one remote (origin)
+**Expected**: Shows at least one remote (origin) **if `AUTO_PUSH=true`**
 
-**Action if FAIL**: `git remote add origin [URL]`
+**Action if FAIL**:
+- If `AUTO_PUSH=true`: `git remote add origin [URL]`
+- If `AUTO_PUSH=false`: mark as informational, not blocking
 
 ### 7.3 Working Directory Clean
 ```bash

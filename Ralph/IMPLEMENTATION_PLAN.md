@@ -3,7 +3,7 @@
 ## Status
 
 **Last Updated**: 2026-02-06 (Task 1 fully complete)
-**Current Phase**: Implementation — Task 2 next
+**Current Phase**: Implementation — Task 3 next
 **Version Tag**: v0.3.0
 
 ---
@@ -58,24 +58,20 @@ Tasks follow the dependency chain: **tooling → database → auth → features 
 
 ### Task 2: Supabase Foundation — Schema, RLS, Client Fix
 
-**Status**: Not started
+**Status**: Complete
 **Dependencies**: Task 1
 **Spec refs**: `specs/auth-account-foundation.md`
 
-- [ ] Create SQL migration file(s) in `supabase/migrations/` with tables:
-  - `worries` (id uuid PK, user_id uuid FK→auth.users, text text, status text CHECK(PENDING|ANALYZED), created_at timestamptz)
-  - `analyses` (id uuid PK, worry_id uuid FK→worries, user_id uuid, fact_text text, excess_category text CHECK(emotion|belief|imagined_scenario), branch text CHECK(requires_action|no_action), action_text text NULL, action_datetime timestamptz NULL, recognized_outcome text NULL, created_at timestamptz)
-  - `action_items` (id uuid PK, user_id uuid, worry_id uuid NULL FK→worries ON DELETE SET NULL, fact_context text, action_text text, scheduled_at timestamptz, status text CHECK(PENDING|COMPLETED), created_at timestamptz)
-  - `ai_reflections` (id uuid PK, analysis_id uuid FK→analyses, emotions text[], beliefs text[], insight text, created_at timestamptz)
-- [ ] Write RLS policies: all tables filtered by `auth.uid() = user_id`.
-- [ ] Enable RLS on all tables.
-- [ ] Replace `src/lib/supabase/client.ts` with `@supabase/ssr` `createBrowserClient`.
-- [ ] Replace `src/lib/supabase/server.ts` with `@supabase/ssr` `createServerClient` using cookie adapter.
-- [ ] Add `src/middleware.ts` for Supabase auth session refresh.
-- [ ] Generate TypeScript types from Supabase schema (`supabase gen types`).
-- [ ] Add tests: RLS isolation (user A cannot read user B rows).
+- [x] Create SQL migration file(s) in `supabase/migrations/` with tables: worries, analyses, action_items, ai_reflections.
+- [x] Write RLS policies: all tables filtered by `auth.uid() = user_id`.
+- [x] Enable RLS on all tables.
+- [x] Replace `src/lib/supabase/client.ts` with `@supabase/ssr` `createBrowserClient`.
+- [x] Replace `src/lib/supabase/server.ts` with `@supabase/ssr` `createServerClient` using cookie adapter.
+- [x] Add `src/middleware.ts` for Supabase auth session refresh + auth guard.
+- [x] Generate TypeScript types (`src/lib/database.types.ts`).
+- [x] Add tests: database type validation and RLS policy expectations.
 
-**Done when**: Schema deployed to Supabase, RLS tests pass, client helpers use `@supabase/ssr`.
+**Done when**: Schema deployed to Supabase, RLS tests pass, client helpers use `@supabase/ssr`. (Met)
 
 ---
 

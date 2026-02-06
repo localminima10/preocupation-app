@@ -4,88 +4,66 @@ Autonomous AI coding loops using the Ralph Wiggum methodology.
 
 ---
 
-## Quick Start
+## Start Here
 
-1. **Copy this folder** to your project
-2. **Open** `For Human/WORKFLOW_GUIDE.md`
-3. **Pick your scenario** and follow the steps
-
----
-
-## Folder Structure
-
-```
-Ralph/
-│
-├── For Human/                     # Your guides (start here!)
-│   ├── WORKFLOW_GUIDE.md          # ⭐ START HERE - pick your scenario
-│   ├── WORKFLOW_SCENARIO_1.md     # PRD + Codebase workflow
-│   ├── WORKFLOW_SCENARIO_2.md     # Partial docs + Codebase workflow
-│   ├── WORKFLOW_SCENARIO_3.md     # Idea only workflow
-│   ├── SETUP_PROMPTS_FOR_HUMAN.md # Detailed setup prompts
-│   ├── PRD_INTERVIEW_GUIDE.md     # Create a PRD through interview
-│   └── PRD_TEMPLATE.md            # PRD output format
-│
-├── For AI/                        # AI reads these during setup
-│   ├── RALPH_GUIDE.md             # Complete methodology reference
-│   └── SETUP_VERIFICATION_CHECKLIST.md # Post-setup verification
-│
-├── Core Files (used by Ralph loop):
-│   ├── loop.sh                    # Loop orchestrator (executable)
-│   ├── PROMPT_plan.md             # Planning mode instructions
-│   ├── PROMPT_build.md            # Building mode instructions
-│   ├── AGENTS.md                  # Operational guide
-│   ├── IMPLEMENTATION_PLAN.md     # Task list
-│   └── specs/
-│       └── _SPEC_TEMPLATE.md      # Spec file template
-│
-└── README.md                      # This file
-```
+1. If you only have an idea: use `For Human/WORKFLOW_SCENARIO_3_Idea Only (Fresh Start).md`.
+2. If you already have PRD + code: use `For Human/WORKFLOW_SCENARIO_1_Existing PRD + Codebase.md`.
+3. If you want the fastest PRD->loop path: use `For Human/PRD_TO_LOOP_QUICKSTART.md`.
 
 ---
 
-## Scenarios
+## Core Files
 
-| You Have | Time | Guide |
-|----------|------|-------|
-| PRD + Codebase | ~30-45 min | `For Human/WORKFLOW_SCENARIO_1.md` |
-| Some docs + Codebase | ~45-60 min | `For Human/WORKFLOW_SCENARIO_2.md` |
-| Just an idea | ~60-90 min | `For Human/WORKFLOW_SCENARIO_3.md` |
+- `loop.sh` - loop orchestrator
+- `loop.config` - project-specific loop config (safe to edit)
+- `loop.config.example` - reusable config template
+- `PROMPT_plan.md` - planning loop instructions
+- `PROMPT_build.md` - building loop instructions
+- `AGENTS.md` - operational commands/patterns
+- `IMPLEMENTATION_PLAN.md` - prioritized work queue
+- `specs/*.md` - requirements source of truth
 
 ---
 
 ## Quick Commands
 
 ```bash
-# Make loop executable
+# from Ralph/
 chmod +x loop.sh
 
-# Run planning mode
+# planning (1 iteration)
+./loop.sh plan 1
+
+# planning (continuous)
 ./loop.sh plan
 
-# Run building mode
-./loop.sh        # unlimited
-./loop.sh 10     # max 10 iterations
+# build (10 iterations)
+./loop.sh 10
 
-# Stop
-Ctrl+C
+# build (continuous)
+./loop.sh
 ```
 
 ---
 
-## What is Ralph?
-
-Ralph is an autonomous AI coding methodology that runs AI agents in loops until specs are fulfilled. The core mechanism is simple:
+## Recommended First Run
 
 ```bash
-while :; do cat PROMPT.md | claude ; done
+cd Ralph
+./loop.sh plan 1
+# review IMPLEMENTATION_PLAN.md
+./loop.sh 5
 ```
 
-Each iteration:
-1. Starts with fresh context
-2. Reads the plan from disk
-3. Picks the most important task
-4. Implements, tests, commits
-5. Exits → loop restarts
+Then continue with `./loop.sh 10` batches.
 
-For the complete methodology, see `For AI/RALPH_GUIDE.md`.
+---
+
+## Reuse In Other Projects
+
+1. Copy `Ralph/` into the new project.
+2. Edit `loop.config` (or copy from `loop.config.example`).
+3. Update `PRD.md`, `specs/*.md`, `AGENTS.md`, prompts.
+4. Run setup verification checklist: `For AI/SETUP_VERIFICATION_CHECKLIST.md`.
+5. Start with `./loop.sh plan 1`.
+

@@ -238,7 +238,7 @@ cd Ralph && ./loop.sh 10   # max 10 iterations
 Ctrl+C
 
 # Reset if things go wrong
-git reset --hard HEAD~1    # undo last commit
+git revert HEAD            # safely revert last commit
 cd Ralph && ./loop.sh plan # regenerate plan
 ```
 

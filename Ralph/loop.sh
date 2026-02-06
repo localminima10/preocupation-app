@@ -7,12 +7,26 @@
 # CONFIGURATION
 #-------------------------------------------------------------------------------
 
-PROJECT_NAME="Preocupation App"
-SOURCE_DIR=".."
-PRIMARY_MODEL="opus"
-AUTO_PUSH="false"
-VERBOSE="true"
-OUTPUT_FORMAT="text"
+# Optional config file (relative to this script directory):
+# - loop.config
+# You can override with env var RALPH_CONFIG_FILE.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CONFIG_FILE="${RALPH_CONFIG_FILE:-loop.config}"
+
+# Defaults (can be overridden by loop.config)
+PROJECT_NAME="${PROJECT_NAME:-YourProject}"
+SOURCE_DIR="${SOURCE_DIR:-..}"
+PRIMARY_MODEL="${PRIMARY_MODEL:-opus}"
+AUTO_PUSH="${AUTO_PUSH:-false}"
+VERBOSE="${VERBOSE:-true}"
+OUTPUT_FORMAT="${OUTPUT_FORMAT:-text}"
+CLAUDE_EXTRA_ARGS="${CLAUDE_EXTRA_ARGS:-}"
+
+# Load optional config overrides
+if [ -f "$SCRIPT_DIR/$CONFIG_FILE" ]; then
+    # shellcheck source=/dev/null
+    source "$SCRIPT_DIR/$CONFIG_FILE"
+fi
 
 #-------------------------------------------------------------------------------
 # ARGUMENT PARSING
@@ -37,7 +51,6 @@ fi
 #-------------------------------------------------------------------------------
 
 ITERATION=0
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CURRENT_BRANCH=$(git branch --show-current 2>/dev/null || echo "unknown")
 START_TIME=$(date +%s)
 
@@ -97,6 +110,11 @@ if [ ! -d "$SOURCE_DIR" ]; then
     exit 1
 fi
 
+if [ ! -d "specs" ]; then
+    log_error "specs directory not found in $SCRIPT_DIR"
+    exit 1
+fi
+
 if ! command -v claude &> /dev/null; then
     log_error "Claude CLI not found. Please install Claude Code."
     exit 1
@@ -119,6 +137,7 @@ while true; do
     [ "$VERBOSE" = "true" ] && CLAUDE_CMD="$CLAUDE_CMD --verbose"
     [ -n "$OUTPUT_FORMAT" ] && CLAUDE_CMD="$CLAUDE_CMD --output-format=$OUTPUT_FORMAT"
     [ -n "$PRIMARY_MODEL" ] && CLAUDE_CMD="$CLAUDE_CMD --model $PRIMARY_MODEL"
+    [ -n "$CLAUDE_EXTRA_ARGS" ] && CLAUDE_CMD="$CLAUDE_CMD $CLAUDE_EXTRA_ARGS"
 
     echo -e "${BLUE}Starting iteration $((ITERATION + 1))...${NC}"
     cat "$PROMPT_FILE" | $CLAUDE_CMD
