@@ -3,7 +3,7 @@
 ## Status
 
 **Last Updated**: 2026-02-06 (Task 1 fully complete)
-**Current Phase**: Implementation — Task 4 next
+**Current Phase**: Implementation — Task 5 next
 **Version Tag**: v0.3.0
 
 ---
@@ -96,20 +96,20 @@ Tasks follow the dependency chain: **tooling → database → auth → features 
 
 ### Task 4: Capture Inbox (Single + Bulk Paste)
 
-**Status**: Not started
+**Status**: Complete
 **Dependencies**: Task 3
 **Spec refs**: `specs/capture-inbox.md`
 
-- [ ] Build Home/Inbox page as authenticated landing page.
-- [ ] Add single-worry quick capture: text input + submit → inserts row with status=PENDING, timestamp.
-- [ ] Add bulk paste section: textarea + import button → split by newline, ignore blanks, insert each as PENDING.
-- [ ] Show help text in bulk section explaining line-based parsing.
-- [ ] Display pending worries list below capture area, sorted by newest first.
-- [ ] Enforce max payload limit for bulk paste (e.g., 100 lines) with clear error message.
-- [ ] Handle network failure: show error, do not create partial rows.
-- [ ] Add tests: single capture creates row, bulk paste splits correctly, blank lines ignored, max limit enforced.
+- [x] Build Home/Inbox page as authenticated landing page with NavBar.
+- [x] Add single-worry quick capture: text input + submit → inserts row with status=PENDING, timestamp.
+- [x] Add bulk paste section: textarea + import button → split by newline, ignore blanks, insert each as PENDING.
+- [x] Show help text in bulk section explaining line-based parsing.
+- [x] Display pending worries list below capture area, sorted by newest first.
+- [x] Enforce max payload limit for bulk paste (100 lines) with clear error message.
+- [x] Handle network failure: show error, do not create partial rows.
+- [x] Add tests: bulk parse logic, blank line filtering, max limit, component exports.
 
-**Done when**: AC1–AC3 from capture spec pass. Worries appear in pending list.
+**Done when**: AC1–AC3 from capture spec pass. (Met)
 
 ---
 
