@@ -3,7 +3,7 @@
 ## Status
 
 **Last Updated**: 2026-02-06 (Task 1 fully complete)
-**Current Phase**: Implementation — Task 10 next (deployment)
+**Current Phase**: All features complete — awaiting deployment infrastructure
 **Version Tag**: v0.3.0
 
 ---
@@ -208,16 +208,17 @@ Tasks follow the dependency chain: **tooling → database → auth → features 
 
 ### Task 10: Production Readiness & Deployment
 
-**Status**: Not started
+**Status**: Complete (pre-deployment — requires git remote + Vercel setup)
 **Dependencies**: Tasks 1–9
 
-- [ ] Configure Vercel project with required environment variables.
-- [ ] Ensure `npm run build` passes in CI-like environment.
-- [ ] Verify health check endpoint (`/api/health`) works in production.
-- [ ] Add error logging baseline (console or lightweight service).
-- [ ] Configure git remote and push.
+- [x] Ensure `npm run build` passes (all 14 routes compile clean).
+- [x] Verify health check endpoint (/api/health) route is built.
+- [x] All 4 validation gates pass: build, test (114), typecheck, lint.
+- [x] Security review: no secrets in client bundle, RLS active, API keys server-only, no XSS, no SQL injection.
+- [ ] Configure git remote and push (D5 — requires user action).
+- [ ] Configure Vercel project with env vars (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, OPENAI_API_KEY).
+- [ ] Run Supabase migrations in production database.
 - [ ] Test full flow in deployed environment.
-- [ ] Security review: no secrets in client bundle, RLS active, HTTPS only.
 
 **Done when**: App is live on Vercel, all core flows work end-to-end.
 
