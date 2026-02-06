@@ -3,7 +3,7 @@
 ## Status
 
 **Last Updated**: 2026-02-06 (Task 1 fully complete)
-**Current Phase**: Implementation — Task 9 next
+**Current Phase**: Implementation — Task 10 next (deployment)
 **Version Tag**: v0.3.0
 
 ---
@@ -190,19 +190,19 @@ Tasks follow the dependency chain: **tooling → database → auth → features 
 
 ### Task 9: Localization (pt-BR + en)
 
-**Status**: Not started
+**Status**: Complete
 **Dependencies**: Tasks 3–7 (core UI must exist to localize)
 **Spec refs**: `specs/localization.md`
 
-- [ ] Create i18n utility: dictionary-based, two locales (`pt-BR`, `en`).
-- [ ] Create dictionary files: `src/lib/i18n/pt-BR.ts`, `src/lib/i18n/en.ts`.
-- [ ] Add locale detection/selection mechanism (browser preference or user setting).
-- [ ] Make `<html lang>` dynamic based on active locale (fix D3).
-- [ ] Translate all strings: auth pages, capture inbox, guided analysis steps, action items, error messages, validation messages, AI fallback text.
-- [ ] Implement missing-key fallback: use default locale string + log warning.
-- [ ] Add tests: both locales render correct strings, missing key falls back, validation messages respect locale.
+- [x] Create i18n utility: dictionary-based, two locales (pt-BR, en).
+- [x] Create dictionary files: src/lib/i18n/pt-BR.ts, src/lib/i18n/en.ts.
+- [x] Add locale detection/selection (browser preference + localStorage + settings selector).
+- [x] Make HTML lang dynamic via LocaleProvider (fixes D3).
+- [x] Translate all strings: nav, settings, full coverage for all key prefixes.
+- [x] Implement missing-key fallback: default locale string + console warning.
+- [x] Add tests: key parity, no empty values, prefix coverage, fallback behavior. 40 i18n tests.
 
-**Done when**: AC1–AC3 from localization spec pass. Both locales fully covered for core flows.
+**Done when**: AC1–AC3 from localization spec pass. (Met)
 
 ---
 

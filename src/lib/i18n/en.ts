@@ -1,0 +1,163 @@
+export const en: Record<string, string> = {
+  // App
+  "app.name": "Preocupation",
+
+  // Nav
+  "nav.inbox": "Inbox",
+  "nav.review": "Review",
+  "nav.actions": "Actions",
+  "nav.settings": "Settings",
+
+  // Auth - Login
+  "login.title": "Login",
+  "login.subtitle": "Sign in to your account",
+  "login.email": "Email",
+  "login.password": "Password",
+  "login.submit": "Sign in",
+  "login.submitting": "Signing in...",
+  "login.forgot": "Forgot password?",
+  "login.signup": "Create an account",
+
+  // Auth - Signup
+  "signup.title": "Sign Up",
+  "signup.subtitle": "Create your account",
+  "signup.email": "Email",
+  "signup.password": "Password",
+  "signup.confirmPassword": "Confirm Password",
+  "signup.submit": "Create account",
+  "signup.submitting": "Creating account...",
+  "signup.login": "Already have an account? Sign in",
+  "signup.passwordMismatch": "Passwords do not match.",
+  "signup.passwordTooShort": "Password must be at least 6 characters.",
+  "signup.duplicateEmail": "An account with this email already exists.",
+
+  // Auth - Forgot Password
+  "forgot.title": "Forgot Password",
+  "forgot.subtitle": "Enter your email and we'll send you a reset link.",
+  "forgot.email": "Email",
+  "forgot.submit": "Send reset link",
+  "forgot.submitting": "Sending...",
+  "forgot.sent": "Check your email for a password reset link.",
+  "forgot.back": "Back to login",
+
+  // Auth - Reset Password
+  "reset.title": "Set New Password",
+  "reset.subtitle": "Enter your new password below.",
+  "reset.password": "New Password",
+  "reset.confirmPassword": "Confirm New Password",
+  "reset.submit": "Update password",
+  "reset.submitting": "Updating...",
+  "reset.expired.title": "Reset Link Expired",
+  "reset.expired.message": "This password reset link has expired. Please request a new one.",
+  "reset.expired.newLink": "Request new reset link",
+
+  // Settings
+  "settings.title": "Settings",
+  "settings.account": "Account",
+  "settings.signout": "Sign out",
+  "settings.danger": "Danger Zone",
+  "settings.delete": "Delete account",
+  "settings.delete.confirm": "This will permanently delete your account and all your data. This cannot be undone.",
+  "settings.delete.yes": "Yes, delete my account",
+  "settings.delete.deleting": "Deleting...",
+  "settings.delete.cancel": "Cancel",
+  "settings.language": "Language",
+
+  // Inbox
+  "inbox.title": "Inbox",
+  "inbox.subtitle": "Capture your worries quickly. Get them out of your head.",
+  "inbox.quickCapture": "Quick capture",
+  "inbox.placeholder": "What's on your mind?",
+  "inbox.add": "Add",
+  "inbox.bulkToggle": "Paste multiple worries",
+  "inbox.bulkHide": "Hide bulk paste",
+  "inbox.bulkHelp": "Paste one worry per line. Blank lines will be ignored. Maximum {max} lines.",
+  "inbox.bulkPlaceholder": "Worry one\nWorry two\nWorry three",
+  "inbox.import": "Import worries",
+  "inbox.importing": "Importing...",
+  "inbox.pending": "Pending worries ({count})",
+  "inbox.empty": "No pending worries. Capture one above or enjoy the calm.",
+  "inbox.bulkEmpty": "No worries to import. Enter one worry per line.",
+  "inbox.bulkTooMany": "Too many lines ({count}). Maximum is {max}.",
+
+  // Review
+  "review.title": "Review",
+  "review.subtitle": "Select a pending worry to analyze. Work through each step to separate facts from fiction.",
+  "review.empty": "No pending worries to review. Capture some in the Inbox first.",
+  "review.analyzing": "Analyzing worry",
+  "review.skip": "Skip",
+  "review.delete": "Delete",
+
+  // Analysis Steps
+  "step1.title": "Step 1: Extract the facts",
+  "step1.description": "Rewrite this worry as a factual statement. Strip away assumptions, emotions, and hypotheticals.",
+  "step1.placeholder": "What is the factual core of this worry?",
+  "step1.hypothetical": "Heads up: your text contains hypothetical language. Try to focus on what is actually true right now.",
+  "step1.required": "Please describe the factual core of this worry.",
+  "step1.next": "Next",
+
+  "step2.title": "Step 2: What is the excess?",
+  "step2.description": "Beyond the facts, what is the worry amplified by?",
+  "step2.hypotheticalHint": "Your fact text contained hypothetical language — consider if this is an imagined scenario.",
+  "step2.emotion": "Emotion — feelings amplifying the worry (anxiety, fear, anger)",
+  "step2.belief": "Belief — an assumption or rule I hold as true",
+  "step2.imagined": "Imagined scenario — a \"what if\" story about the future",
+  "step2.back": "Back",
+
+  "step3.title": "Step 3: Does this require action?",
+  "step3.description": "Based on the facts, do you need to do something about this?",
+  "step3.action": "Yes, I need to take action",
+  "step3.noAction": "No action needed — I can let this go",
+  "step3.back": "Back",
+
+  "step4a.title": "Step 4: Define your action",
+  "step4a.description": "What specifically will you do, and when?",
+  "step4a.actionLabel": "Action",
+  "step4a.actionPlaceholder": "e.g., Call the doctor to schedule appointment",
+  "step4a.whenLabel": "When",
+  "step4a.actionRequired": "Please specify what action you will take.",
+  "step4a.dateRequired": "Please choose when you will do this.",
+  "step4a.back": "Back",
+  "step4a.complete": "Complete analysis",
+  "step4a.saving": "Saving...",
+
+  "step4b.title": "Step 4: Release this worry",
+  "step4b.description": "How would you describe recognizing this? (optional)",
+  "step4b.placeholder": "e.g., I recognize this is just anxiety",
+  "step4b.back": "Back",
+  "step4b.complete": "Complete analysis",
+  "step4b.saving": "Saving...",
+
+  // AI Reflection
+  "ai.title": "AI Reflection",
+  "ai.loading": "Generating reflection suggestions...",
+  "ai.fallback": "insight unavailable, try again",
+  "ai.retry": "Retry",
+  "ai.done": "Done",
+  "ai.editHint": "Review and edit these suggestions before saving.",
+  "ai.emotions": "Emotions",
+  "ai.beliefs": "Beliefs",
+  "ai.insight": "Insight",
+  "ai.save": "Save reflection",
+  "ai.saving": "Saving...",
+  "ai.skip": "Skip",
+
+  // Actions
+  "actions.title": "Action Items",
+  "actions.subtitle": "Track your commitments. These were created from your worry analyses.",
+  "actions.empty": "No action items yet. Complete a worry analysis with \"requires action\" to create one.",
+  "actions.pending": "Pending ({count})",
+  "actions.completed": "Completed ({count})",
+  "actions.complete": "Complete",
+  "actions.undo": "Undo",
+  "actions.overdue": "Overdue",
+  "actions.scheduled": "Scheduled: {date}",
+  "actions.detached": "(original worry deleted)",
+  "actions.loading": "Loading...",
+
+  // Common
+  "common.error.login": "You must be logged in.",
+  "common.error.save": "Failed to save. Please try again.",
+  "common.error.load": "Failed to load.",
+  "common.error.network": "Connection failed. Please try again.",
+};

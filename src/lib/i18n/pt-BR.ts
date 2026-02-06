@@ -1,0 +1,163 @@
+export const ptBR: Record<string, string> = {
+  // App
+  "app.name": "Preocupation",
+
+  // Nav
+  "nav.inbox": "Caixa de entrada",
+  "nav.review": "Revisão",
+  "nav.actions": "Ações",
+  "nav.settings": "Configurações",
+
+  // Auth - Login
+  "login.title": "Entrar",
+  "login.subtitle": "Acesse sua conta",
+  "login.email": "Email",
+  "login.password": "Senha",
+  "login.submit": "Entrar",
+  "login.submitting": "Entrando...",
+  "login.forgot": "Esqueceu a senha?",
+  "login.signup": "Criar uma conta",
+
+  // Auth - Signup
+  "signup.title": "Criar conta",
+  "signup.subtitle": "Crie sua conta",
+  "signup.email": "Email",
+  "signup.password": "Senha",
+  "signup.confirmPassword": "Confirmar senha",
+  "signup.submit": "Criar conta",
+  "signup.submitting": "Criando conta...",
+  "signup.login": "Já tem uma conta? Entrar",
+  "signup.passwordMismatch": "As senhas não coincidem.",
+  "signup.passwordTooShort": "A senha deve ter pelo menos 6 caracteres.",
+  "signup.duplicateEmail": "Já existe uma conta com este email.",
+
+  // Auth - Forgot Password
+  "forgot.title": "Esqueci a senha",
+  "forgot.subtitle": "Insira seu email e enviaremos um link de recuperação.",
+  "forgot.email": "Email",
+  "forgot.submit": "Enviar link de recuperação",
+  "forgot.submitting": "Enviando...",
+  "forgot.sent": "Verifique seu email para o link de recuperação de senha.",
+  "forgot.back": "Voltar ao login",
+
+  // Auth - Reset Password
+  "reset.title": "Nova senha",
+  "reset.subtitle": "Insira sua nova senha abaixo.",
+  "reset.password": "Nova senha",
+  "reset.confirmPassword": "Confirmar nova senha",
+  "reset.submit": "Atualizar senha",
+  "reset.submitting": "Atualizando...",
+  "reset.expired.title": "Link expirado",
+  "reset.expired.message": "Este link de recuperação expirou. Solicite um novo.",
+  "reset.expired.newLink": "Solicitar novo link",
+
+  // Settings
+  "settings.title": "Configurações",
+  "settings.account": "Conta",
+  "settings.signout": "Sair",
+  "settings.danger": "Zona de perigo",
+  "settings.delete": "Excluir conta",
+  "settings.delete.confirm": "Isso excluirá permanentemente sua conta e todos os seus dados. Essa ação não pode ser desfeita.",
+  "settings.delete.yes": "Sim, excluir minha conta",
+  "settings.delete.deleting": "Excluindo...",
+  "settings.delete.cancel": "Cancelar",
+  "settings.language": "Idioma",
+
+  // Inbox
+  "inbox.title": "Caixa de entrada",
+  "inbox.subtitle": "Capture suas preocupações rapidamente. Tire-as da sua cabeça.",
+  "inbox.quickCapture": "Captura rápida",
+  "inbox.placeholder": "O que está na sua mente?",
+  "inbox.add": "Adicionar",
+  "inbox.bulkToggle": "Colar várias preocupações",
+  "inbox.bulkHide": "Esconder colagem em massa",
+  "inbox.bulkHelp": "Cole uma preocupação por linha. Linhas em branco serão ignoradas. Máximo de {max} linhas.",
+  "inbox.bulkPlaceholder": "Preocupação um\nPreocupação dois\nPreocupação três",
+  "inbox.import": "Importar preocupações",
+  "inbox.importing": "Importando...",
+  "inbox.pending": "Preocupações pendentes ({count})",
+  "inbox.empty": "Nenhuma preocupação pendente. Capture uma acima ou aproveite a calma.",
+  "inbox.bulkEmpty": "Nenhuma preocupação para importar. Insira uma preocupação por linha.",
+  "inbox.bulkTooMany": "Muitas linhas ({count}). O máximo é {max}.",
+
+  // Review
+  "review.title": "Revisão",
+  "review.subtitle": "Selecione uma preocupação pendente para analisar. Trabalhe em cada etapa para separar fatos de ficção.",
+  "review.empty": "Nenhuma preocupação pendente para revisar. Capture algumas na Caixa de entrada primeiro.",
+  "review.analyzing": "Analisando preocupação",
+  "review.skip": "Pular",
+  "review.delete": "Excluir",
+
+  // Analysis Steps
+  "step1.title": "Etapa 1: Extrair os fatos",
+  "step1.description": "Reescreva esta preocupação como uma declaração factual. Remova suposições, emoções e hipotéticos.",
+  "step1.placeholder": "Qual é o núcleo factual desta preocupação?",
+  "step1.hypothetical": "Atenção: seu texto contém linguagem hipotética. Tente focar no que é realmente verdade agora.",
+  "step1.required": "Por favor, descreva o núcleo factual desta preocupação.",
+  "step1.next": "Próximo",
+
+  "step2.title": "Etapa 2: Qual é o excesso?",
+  "step2.description": "Além dos fatos, o que está amplificando a preocupação?",
+  "step2.hypotheticalHint": "Seu texto factual continha linguagem hipotética — considere se este é um cenário imaginado.",
+  "step2.emotion": "Emoção — sentimentos amplificando a preocupação (ansiedade, medo, raiva)",
+  "step2.belief": "Crença — uma suposição ou regra que considero verdadeira",
+  "step2.imagined": "Cenário imaginado — uma história \"e se\" sobre o futuro",
+  "step2.back": "Voltar",
+
+  "step3.title": "Etapa 3: Isso requer ação?",
+  "step3.description": "Com base nos fatos, você precisa fazer algo sobre isso?",
+  "step3.action": "Sim, preciso agir",
+  "step3.noAction": "Nenhuma ação necessária — posso deixar ir",
+  "step3.back": "Voltar",
+
+  "step4a.title": "Etapa 4: Defina sua ação",
+  "step4a.description": "O que especificamente você fará e quando?",
+  "step4a.actionLabel": "Ação",
+  "step4a.actionPlaceholder": "ex: Ligar para o médico para marcar consulta",
+  "step4a.whenLabel": "Quando",
+  "step4a.actionRequired": "Por favor, especifique que ação você tomará.",
+  "step4a.dateRequired": "Por favor, escolha quando você fará isso.",
+  "step4a.back": "Voltar",
+  "step4a.complete": "Completar análise",
+  "step4a.saving": "Salvando...",
+
+  "step4b.title": "Etapa 4: Liberar esta preocupação",
+  "step4b.description": "Como você descreveria o reconhecimento disso? (opcional)",
+  "step4b.placeholder": "ex: Eu reconheço que isso é apenas ansiedade",
+  "step4b.back": "Voltar",
+  "step4b.complete": "Completar análise",
+  "step4b.saving": "Salvando...",
+
+  // AI Reflection
+  "ai.title": "Reflexão IA",
+  "ai.loading": "Gerando sugestões de reflexão...",
+  "ai.fallback": "insight indisponível, tente novamente",
+  "ai.retry": "Tentar novamente",
+  "ai.done": "Concluído",
+  "ai.editHint": "Revise e edite estas sugestões antes de salvar.",
+  "ai.emotions": "Emoções",
+  "ai.beliefs": "Crenças",
+  "ai.insight": "Insight",
+  "ai.save": "Salvar reflexão",
+  "ai.saving": "Salvando...",
+  "ai.skip": "Pular",
+
+  // Actions
+  "actions.title": "Itens de ação",
+  "actions.subtitle": "Acompanhe seus compromissos. Estes foram criados a partir das suas análises de preocupação.",
+  "actions.empty": "Nenhum item de ação ainda. Complete uma análise de preocupação com \"requer ação\" para criar um.",
+  "actions.pending": "Pendentes ({count})",
+  "actions.completed": "Concluídos ({count})",
+  "actions.complete": "Concluir",
+  "actions.undo": "Desfazer",
+  "actions.overdue": "Atrasado",
+  "actions.scheduled": "Agendado: {date}",
+  "actions.detached": "(preocupação original excluída)",
+  "actions.loading": "Carregando...",
+
+  // Common
+  "common.error.login": "Você precisa estar logado.",
+  "common.error.save": "Falha ao salvar. Por favor, tente novamente.",
+  "common.error.load": "Falha ao carregar.",
+  "common.error.network": "Falha na conexão. Por favor, tente novamente.",
+};
