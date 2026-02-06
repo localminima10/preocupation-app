@@ -11,7 +11,7 @@ export async function DELETE() {
   }
 
   // Use service role key for admin operations (delete user)
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
   if (!serviceRoleKey) {
     return NextResponse.json(
       { error: "Server configuration error" },

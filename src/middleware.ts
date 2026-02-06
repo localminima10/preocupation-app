@@ -7,8 +7,15 @@ export async function middleware(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  // If env vars are missing, skip auth and let the request through
+  // If env vars are missing, treat everyone as unauthenticated
   if (!url || !key) {
+    const publicPaths = ["/login", "/signup", "/forgot-password", "/reset-password", "/api/health"];
+    const isPublic = publicPaths.some((p) => request.nextUrl.pathname.startsWith(p));
+    if (!isPublic) {
+      const redirectUrl = request.nextUrl.clone();
+      redirectUrl.pathname = "/login";
+      return NextResponse.redirect(redirectUrl);
+    }
     return supabaseResponse;
   }
 
