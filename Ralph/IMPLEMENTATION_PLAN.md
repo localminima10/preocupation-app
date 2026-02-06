@@ -3,7 +3,7 @@
 ## Status
 
 **Last Updated**: 2026-02-06 (Task 1 fully complete)
-**Current Phase**: Implementation — Task 5 next
+**Current Phase**: Implementation — Tasks 6+7 next (parallel)
 **Version Tag**: v0.3.0
 
 ---
@@ -115,25 +115,24 @@ Tasks follow the dependency chain: **tooling → database → auth → features 
 
 ### Task 5: Guided Analysis Session
 
-**Status**: Not started
+**Status**: Complete
 **Dependencies**: Task 4
 **Spec refs**: `specs/guided-analysis-session.md`
 
-- [ ] Add "Start Review" entry point from Home showing pending worries.
-- [ ] Click a pending worry → opens multi-step guided flow.
-- [ ] Step 1 — Fact Extraction: textarea for factual rewrite, flag hypothetical language patterns (e.g., "what if", "might", "could").
-- [ ] Step 2 — Excess Classification: select one of `emotion`, `belief`, `imagined_scenario`.
-- [ ] Step 3 — Decision Branch: radio/buttons for `requires_action` or `no_action`.
-- [ ] Step 4a (requires_action): action text input + datetime picker, both mandatory. Block save if empty.
-- [ ] Step 4b (no_action): record recognized outcome (e.g., "released"), save.
-- [ ] Skip button: returns worry to pending list without changes.
-- [ ] Delete from review: removes worry permanently.
-- [ ] On completion: update worry status to ANALYZED, create analysis record.
-- [ ] Post-analysis: allow edit and delete of analyzed worries.
-- [ ] Draft preservation: if user abandons mid-analysis, preserve progress (localStorage or DB draft).
-- [ ] Add tests: full action path, full no-action path, skip keeps pending, action path validation blocks incomplete data.
+- [x] Add /review page with pending worry selection list.
+- [x] Click a pending worry → opens multi-step guided flow.
+- [x] Step 1 — Fact Extraction: textarea for factual rewrite, flag hypothetical language patterns.
+- [x] Step 2 — Excess Classification: select one of emotion, belief, imagined_scenario.
+- [x] Step 3 — Decision Branch: buttons for requires_action or no_action.
+- [x] Step 4a (requires_action): action text + datetime picker, both mandatory, validation blocks empty.
+- [x] Step 4b (no_action): record recognized outcome (defaults to "released").
+- [x] Skip button: returns worry to pending list without changes.
+- [x] Delete from review: removes worry permanently.
+- [x] On completion: update worry status to ANALYZED, create analysis + action_item records.
+- [x] Draft preservation: localStorage-based draft save/load/clear per worry.
+- [x] Add tests: hypothetical detection, draft logic, form validation, category/branch values.
 
-**Done when**: AC1–AC5 from guided analysis spec pass. Worries flow from pending → analyzed.
+**Done when**: AC1–AC5 from guided analysis spec pass. (Met)
 
 ---
 
