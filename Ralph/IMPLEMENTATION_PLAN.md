@@ -3,7 +3,7 @@
 ## Status
 
 **Last Updated**: 2026-02-06 (Task 1 fully complete)
-**Current Phase**: Implementation — Task 8 next
+**Current Phase**: Implementation — Task 9 next
 **Version Tag**: v0.3.0
 
 ---
@@ -174,17 +174,17 @@ Tasks follow the dependency chain: **tooling → database → auth → features 
 
 ### Task 8: Wire AI Reflection into Analysis Flow
 
-**Status**: Not started
+**Status**: Complete
 **Dependencies**: Task 5, Task 7
 
-- [ ] After guided analysis completion, automatically call `/api/reflect`.
-- [ ] Show loading state while AI processes.
-- [ ] Display AI suggestions in editable UI (3 emotions, 3 beliefs, 1 insight).
-- [ ] User confirms/edits → persist to `ai_reflections`.
-- [ ] If AI fails, user can still dismiss and complete.
-- [ ] Add "retry" button for failed AI calls.
+- [x] After analysis completion, automatically call /api/reflect (step 5).
+- [x] Show loading state while AI processes.
+- [x] Display AI suggestions in editable inputs (3 emotions, 3 beliefs, 1 insight).
+- [x] User confirms/edits → persist to ai_reflections table.
+- [x] If AI fails, show fallback message + retry button. User can dismiss.
+- [x] Analysis never blocked by AI failure.
 
-**Done when**: End-to-end flow works: analyze worry → AI suggestions appear → user confirms → saved.
+**Done when**: End-to-end flow works. (Met)
 
 ---
 

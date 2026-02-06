@@ -48,6 +48,12 @@ function clearDraft(worryId: string) {
   }
 }
 
+interface ReflectionData {
+  emotions: string[];
+  beliefs: string[];
+  insight: string;
+}
+
 export default function ReviewPage() {
   const [worries, setWorries] = useState<Worry[]>([]);
   const [selectedWorry, setSelectedWorry] = useState<Worry | null>(null);
@@ -61,6 +67,12 @@ export default function ReviewPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [hypotheticalWarning, setHypotheticalWarning] = useState(false);
+
+  // AI reflection state
+  const [analysisId, setAnalysisId] = useState<string | null>(null);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const [reflection, setReflection] = useState<ReflectionData | null>(null);
 
   const supabase = createClient();
 
@@ -119,6 +131,10 @@ export default function ReviewPage() {
     setActionDatetime("");
     setRecognizedOutcome("");
     setHypotheticalWarning(false);
+    setAnalysisId(null);
+    setAiLoading(false);
+    setAiError(null);
+    setReflection(null);
   }
 
   function handleSkip() {
@@ -161,6 +177,42 @@ export default function ReviewPage() {
     setStep(4);
   }
 
+  async function fetchReflection(aId: string) {
+    if (!selectedWorry || !excessCategory || !branch) return;
+    setAiLoading(true);
+    setAiError(null);
+
+    try {
+      const res = await fetch("/api/reflect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          analysisId: aId,
+          worryText: selectedWorry.text,
+          factText: factText.trim(),
+          excessCategory,
+          branch,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (data.fallback) {
+        setAiError(data.error || "insight indisponível, tente novamente");
+      } else {
+        setReflection({
+          emotions: data.emotions,
+          beliefs: data.beliefs,
+          insight: data.insight,
+        });
+      }
+    } catch {
+      setAiError("insight indisponível, tente novamente");
+    } finally {
+      setAiLoading(false);
+    }
+  }
+
   async function handleComplete() {
     if (!selectedWorry || !excessCategory || !branch) return;
     setError(null);
@@ -186,7 +238,7 @@ export default function ReviewPage() {
     }
 
     // Create analysis record
-    const { error: analysisError } = await supabase.from("analyses").insert({
+    const { data: analysisData, error: analysisError } = await supabase.from("analyses").insert({
       worry_id: selectedWorry.id,
       user_id: user.id,
       fact_text: factText.trim(),
@@ -195,13 +247,16 @@ export default function ReviewPage() {
       action_text: branch === "requires_action" ? actionText.trim() : null,
       action_datetime: branch === "requires_action" ? actionDatetime : null,
       recognized_outcome: branch === "no_action" ? (recognizedOutcome.trim() || "released") : null,
-    });
+    }).select("id").single();
 
-    if (analysisError) {
+    if (analysisError || !analysisData) {
       setError("Failed to save analysis. Please try again.");
       setLoading(false);
       return;
     }
+
+    const newAnalysisId = analysisData.id;
+    setAnalysisId(newAnalysisId);
 
     // If requires_action, create action item
     if (branch === "requires_action") {
@@ -222,13 +277,37 @@ export default function ReviewPage() {
       .eq("id", selectedWorry.id);
 
     clearDraft(selectedWorry.id);
+    setLoading(false);
+
+    // Move to AI reflection step
+    setStep(5);
+    fetchReflection(newAnalysisId);
+  }
+
+  async function handleSaveReflection() {
+    if (!analysisId || !reflection) return;
+    setLoading(true);
+
+    await supabase.from("ai_reflections").insert({
+      analysis_id: analysisId,
+      emotions: reflection.emotions,
+      beliefs: reflection.beliefs,
+      insight: reflection.insight,
+    });
+
     setSelectedWorry(null);
     resetForm();
     setLoading(false);
     await loadWorries();
   }
 
-  const totalSteps = 4;
+  function handleDismissReflection() {
+    setSelectedWorry(null);
+    resetForm();
+    loadWorries();
+  }
+
+  const totalSteps = 5;
 
   // Render the guided flow if a worry is selected
   if (selectedWorry) {
@@ -433,6 +512,130 @@ export default function ReviewPage() {
                     {loading ? "Saving..." : "Complete analysis"}
                   </button>
                 </div>
+              </div>
+            )}
+
+            {/* Step 5: AI Reflection */}
+            {step === 5 && (
+              <div>
+                <h2 style={{ fontSize: "1rem", marginBottom: "0.5rem" }}>
+                  AI Reflection
+                </h2>
+
+                {aiLoading && (
+                  <p style={{ fontSize: "0.9rem", color: "var(--muted)" }}>
+                    Generating reflection suggestions...
+                  </p>
+                )}
+
+                {aiError && !reflection && (
+                  <div>
+                    <p style={{ fontSize: "0.9rem", color: "#856404", marginBottom: "0.75rem" }}>
+                      {aiError}
+                    </p>
+                    <div style={{ display: "flex", gap: "0.5rem" }}>
+                      <button
+                        onClick={() => analysisId && fetchReflection(analysisId)}
+                        className="btn-secondary"
+                        disabled={aiLoading}
+                      >
+                        Retry
+                      </button>
+                      <button onClick={handleDismissReflection} className="btn-primary">
+                        Done
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {reflection && (
+                  <div>
+                    <p style={{ fontSize: "0.85rem", marginBottom: "1rem" }}>
+                      Review and edit these suggestions before saving.
+                    </p>
+
+                    <div style={{ marginBottom: "1rem" }}>
+                      <label style={{ fontWeight: 600, fontSize: "0.9rem" }}>Emotions</label>
+                      {reflection.emotions.map((em, i) => (
+                        <input
+                          key={i}
+                          type="text"
+                          value={em}
+                          onChange={(e) => {
+                            const updated = [...reflection.emotions];
+                            updated[i] = e.target.value;
+                            setReflection({ ...reflection, emotions: updated });
+                          }}
+                          style={{
+                            display: "block",
+                            width: "100%",
+                            marginTop: "0.35rem",
+                            padding: "0.5rem 0.75rem",
+                            border: "1px solid var(--border)",
+                            borderRadius: "8px",
+                            fontFamily: "inherit",
+                            fontSize: "0.95rem",
+                          }}
+                        />
+                      ))}
+                    </div>
+
+                    <div style={{ marginBottom: "1rem" }}>
+                      <label style={{ fontWeight: 600, fontSize: "0.9rem" }}>Beliefs</label>
+                      {reflection.beliefs.map((b, i) => (
+                        <input
+                          key={i}
+                          type="text"
+                          value={b}
+                          onChange={(e) => {
+                            const updated = [...reflection.beliefs];
+                            updated[i] = e.target.value;
+                            setReflection({ ...reflection, beliefs: updated });
+                          }}
+                          style={{
+                            display: "block",
+                            width: "100%",
+                            marginTop: "0.35rem",
+                            padding: "0.5rem 0.75rem",
+                            border: "1px solid var(--border)",
+                            borderRadius: "8px",
+                            fontFamily: "inherit",
+                            fontSize: "0.95rem",
+                          }}
+                        />
+                      ))}
+                    </div>
+
+                    <div style={{ marginBottom: "1rem" }}>
+                      <label style={{ fontWeight: 600, fontSize: "0.9rem" }}>Insight</label>
+                      <textarea
+                        value={reflection.insight}
+                        onChange={(e) => setReflection({ ...reflection, insight: e.target.value })}
+                        rows={3}
+                        style={{
+                          display: "block",
+                          width: "100%",
+                          marginTop: "0.35rem",
+                          padding: "0.5rem 0.75rem",
+                          border: "1px solid var(--border)",
+                          borderRadius: "8px",
+                          fontFamily: "inherit",
+                          fontSize: "0.95rem",
+                          resize: "vertical",
+                        }}
+                      />
+                    </div>
+
+                    <div style={{ display: "flex", gap: "0.5rem" }}>
+                      <button onClick={handleSaveReflection} className="btn-primary" disabled={loading}>
+                        {loading ? "Saving..." : "Save reflection"}
+                      </button>
+                      <button onClick={handleDismissReflection} className="btn-secondary">
+                        Skip
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
